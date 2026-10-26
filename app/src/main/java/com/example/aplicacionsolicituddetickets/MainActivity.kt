@@ -215,7 +215,7 @@ fun AppPrincipal() {
                 }
                 composable(Pantalla.NuevoTicket.ruta) { PantallaTemporal("Nuevo ticket") }
                 composable(Pantalla.MisTickets.ruta) { PantallaTemporal("Mis tickets") }
-                composable(Pantalla.Documentos.ruta) { PantallaTemporal("Documentos") }
+                composable(Pantalla.Documentos.ruta) { PantallaDocumentos(usuarioId = usuario?.id ?: 0) }
             }
         }
     }
