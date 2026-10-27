@@ -43,6 +43,12 @@ import androidx.navigation.compose.rememberNavController
 import com.example.aplicacionsolicituddetickets.ui.theme.AplicacionSolicitudDeTicketsTheme
 import kotlinx.coroutines.launch
 
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+
 object Rutas {
     const val LOGIN = "login"
     const val REGISTRO = "registro"
@@ -190,7 +196,11 @@ fun AppPrincipal() {
             NavHost(
                 navController = navController,
                 startDestination = Rutas.LOGIN,
-                modifier = Modifier.padding(padding)
+                modifier = Modifier.padding(padding),
+                enterTransition = { fadeIn(tween(300)) + slideInHorizontally(tween(300)) { it / 8 } },
+                exitTransition = { fadeOut(tween(300)) },
+                popEnterTransition = { fadeIn(tween(300)) },
+                popExitTransition = { fadeOut(tween(300)) + slideOutHorizontally(tween(300)) { it / 8 } }
             ) {
                 composable(Rutas.LOGIN) {
                     PantallaLogin(

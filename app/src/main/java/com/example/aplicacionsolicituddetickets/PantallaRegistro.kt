@@ -24,6 +24,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
+import androidx.compose.animation.AnimatedVisibility
 
 @Composable
 fun PantallaRegistro(
@@ -95,9 +96,11 @@ fun PantallaRegistro(
             modifier = Modifier.fillMaxWidth()
         )
 
-        errorServidor?.let {
-            Text(it, color = MaterialTheme.colorScheme.error)
-            Spacer(Modifier.height(8.dp))
+        AnimatedVisibility(visible = errorServidor != null) {
+            Column {
+                Text(errorServidor ?: "", color = MaterialTheme.colorScheme.error)
+                Spacer(Modifier.height(8.dp))
+            }
         }
 
         Spacer(Modifier.height(8.dp))

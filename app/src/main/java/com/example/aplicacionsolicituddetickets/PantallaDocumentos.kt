@@ -105,7 +105,7 @@ fun PantallaDocumentos(usuarioId: Int) {
             LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 items(documentos, key = { it.id }) { doc ->
                     val esPdf = doc.tipo == "application/pdf"
-                    Card(modifier = Modifier.fillMaxWidth()) {
+                    Card(modifier = Modifier.fillMaxWidth().animateItem()) {
                         Row(
                             modifier = Modifier.padding(12.dp),
                             verticalAlignment = Alignment.CenterVertically
