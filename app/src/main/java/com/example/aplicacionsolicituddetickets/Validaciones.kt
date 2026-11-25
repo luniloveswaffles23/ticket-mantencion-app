@@ -14,4 +14,13 @@ object Validaciones {
 
     fun confirmar(clave: String, confirmacion: String): String? =
         if (clave != confirmacion) "Las contraseñas no coinciden" else null
+
+    fun problema(valor: String): String? =
+        if (valor.trim().length < 3) "Escribe el nombre del problema" else null
+
+    fun descripcion(valor: String): String? =
+        if (valor.trim().length < 10) "Describe el problema (mínimo 10 caracteres)" else null
+
+    fun respuesta(valor: String): String? =
+        if (valor.trim().length < 3) "Escribe una respuesta" else null
 }

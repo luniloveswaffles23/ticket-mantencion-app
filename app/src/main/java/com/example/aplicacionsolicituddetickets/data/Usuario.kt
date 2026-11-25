@@ -11,3 +11,5 @@ data class Usuario(
     val clave: String,
     val rol: String = "USUARIO" // "USUARIO" o "ADMIN"
 )
+
+val Usuario.esAdmin: Boolean get() = rol == "ADMIN"

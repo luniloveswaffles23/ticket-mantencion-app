@@ -36,6 +36,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavGraph.Companion.findStartDestination
+import androidx.navigation.NavType
+import androidx.navigation.navArgument
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
@@ -52,6 +54,8 @@ import androidx.compose.animation.slideOutHorizontally
 object Rutas {
     const val LOGIN = "login"
     const val REGISTRO = "registro"
+    const val DETALLE = "detalle/{ticketId}"
+    fun detalle(id: Int) = "detalle/$id"
 }
 
 class MainActivity : ComponentActivity() {
@@ -78,8 +82,7 @@ fun AppPrincipal() {
     val pantallas = listOf(
         Pantalla.Inicio,
         Pantalla.NuevoTicket,
-        Pantalla.MisTickets,
-        Pantalla.Documentos
+        Pantalla.MisTickets
     )
     val entrada by navController.currentBackStackEntryAsState()
     val rutaActual = entrada?.destination?.route
@@ -221,11 +224,48 @@ fun AppPrincipal() {
                     )
                 }
                 composable(Pantalla.Inicio.ruta) {
-                    PantallaTemporal("Bienvenido, ${usuario?.nombre ?: ""}")
+                    val u = authViewModel.usuarioActual
+                    if (u != null) {
+                        PantallaInicio(
+                            usuario = u,
+                            onNuevoTicket = { irA(Pantalla.NuevoTicket.ruta) },
+                            onVerTicket = { navController.navigate(Rutas.detalle(it)) },
+                            onVerTodos = { irA(Pantalla.MisTickets.ruta) }
+                        )
+                    }
                 }
-                composable(Pantalla.NuevoTicket.ruta) { PantallaTemporal("Nuevo ticket") }
-                composable(Pantalla.MisTickets.ruta) { PantallaTemporal("Mis tickets") }
-                composable(Pantalla.Documentos.ruta) { PantallaDocumentos(usuarioId = usuario?.id ?: 0) }
+                composable(Pantalla.NuevoTicket.ruta) {
+                    val u = authViewModel.usuarioActual
+                    if (u != null) {
+                        PantallaNuevoTicket(
+                            usuario = u,
+                            onCreado = { irA(Pantalla.MisTickets.ruta) }
+                        )
+                    }
+                }
+                composable(Pantalla.MisTickets.ruta) {
+                    val u = authViewModel.usuarioActual
+                    if (u != null) {
+                        PantallaMisTickets(
+                            usuario = u,
+                            onVerTicket = { navController.navigate(Rutas.detalle(it)) }
+                        )
+                    }
+                }
+                composable(
+                    route = Rutas.DETALLE,
+                    arguments = listOf(navArgument("ticketId") { type = NavType.IntType })
+                ) { entrada ->
+                    val u = authViewModel.usuarioActual
+                    val id = entrada.arguments?.getInt("ticketId") ?: 0
+                    if (u != null) {
+                        PantallaDetalleTicket(
+                            ticketId = id,
+                            usuario = u,
+                            onVolver = { navController.popBackStack() }
+                        )
+                    }
+                }
             }
         }
     }
