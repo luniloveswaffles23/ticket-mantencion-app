@@ -30,6 +30,7 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.rememberDrawerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -76,6 +77,8 @@ fun AppPrincipal() {
     val navController = rememberNavController()
     val authViewModel: AuthViewModel = viewModel()
     val usuario = authViewModel.usuarioActual
+    // Si ya había sesión guardada, abre directo en Inicio (se calcula una sola vez)
+    val destinoInicial = remember { if (authViewModel.usuarioActual != null) Pantalla.Inicio.ruta else Rutas.LOGIN }
     val drawerState = rememberDrawerState(DrawerValue.Closed)
     val scope = rememberCoroutineScope()
 
@@ -198,7 +201,7 @@ fun AppPrincipal() {
         ) { padding ->
             NavHost(
                 navController = navController,
-                startDestination = Rutas.LOGIN,
+                startDestination = destinoInicial,
                 modifier = Modifier.padding(padding),
                 enterTransition = { fadeIn(tween(300)) + slideInHorizontally(tween(300)) { it / 8 } },
                 exitTransition = { fadeOut(tween(300)) },

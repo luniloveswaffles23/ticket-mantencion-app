@@ -1,13 +1,13 @@
 package com.example.aplicacionsolicituddetickets
 
-import android.util.Patterns
-
 object Validaciones {
+    private val CORREO = Regex("^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$")
+
     fun nombre(valor: String): String? =
         if (valor.trim().length < 3) "Ingresa tu nombre (mínimo 3 letras)" else null
 
     fun correo(valor: String): String? =
-        if (!Patterns.EMAIL_ADDRESS.matcher(valor.trim()).matches()) "Ingresa un correo válido" else null
+        if (!CORREO.matches(valor.trim())) "Ingresa un correo válido" else null
 
     fun clave(valor: String): String? =
         if (valor.length < 6) "La contraseña debe tener al menos 6 caracteres" else null

@@ -13,3 +13,8 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+# Firma del APK: NUNCA subir a GitHub
+keystore.properties
+*.jks
+*.keystore
