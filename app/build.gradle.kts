@@ -48,7 +48,7 @@ android {
         release {
             signingConfig = if (keystoreProps.isEmpty()) null else signingConfigs.getByName("release")
             optimization {
-                enable = true
+                enable = false
                 packageScope = setOf("androidx.**", "kotlin.**", "kotlinx.**")
             }
         }
